@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HookScale AI — Performance Ad Creatives for Shopify DTC Brands</title>
+  <meta name="description" content="Ship 10 ready-to-run AI-UGC and static Meta/TikTok ad creatives in 48 hours. Built for US & UK Shopify DTC brands fighting creative fatigue." />
+  <style>
+:root {
+  --bg: #0b0d12;
+  --surface: #121620;
+  --surface-2: #181d2a;
+  --border: rgba(255,255,255,0.09);
+  --text: #f3f5f8;
+  --muted: #9aa4b2;
+  --accent: #f5c67a;
+  --accent-2: #84e898;
+  --radius: 16px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+header {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(11,13,18,0.88); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+nav { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+.brand { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+.brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); display: inline-block; }
+.nav-links { display: flex; align-items: center; gap: 24px; font-size: 0.94rem; color: var(--muted); }
+.nav-links a:hover { color: var(--text); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 13px 22px; border-radius: 12px; font-weight: 700; font-size: 0.95rem;
+  transition: transform .15s ease, opacity .15s ease; cursor: pointer; border: none;
+}
+.btn:hover { transform: translateY(-1px); opacity: 0.94; }
+.btn-primary { background: var(--accent); color: #0c0e12; }
+.btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+.hero { padding: 88px 0 64px; text-align: center; }
+.eyebrow {
+  display: inline-block; padding: 6px 14px; border-radius: 999px;
+  background: rgba(245,198,122,0.12); color: var(--accent);
+  font-size: 0.82rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  margin-bottom: 20px; border: 1px solid rgba(245,198,122,0.28);
+}
+h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.1; letter-spacing: -0.03em; max-width: 820px; margin: 0 auto 20px; }
+.lead { color: var(--muted); font-size: 1.12rem; max-width: 660px; margin: 0 auto 34px; }
+.cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.metrics {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  margin: 56px auto 0; max-width: 820px;
+}
+.metric { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+.metric strong { display: block; font-size: 1.5rem; color: var(--accent); }
+.metric span { font-size: 0.86rem; color: var(--muted); }
+section { padding: 72px 0; border-top: 1px solid var(--border); }
+h2 { font-size: clamp(1.6rem, 3.2vw, 2.35rem); letter-spacing: -0.02em; margin-bottom: 12px; }
+.sec-sub { color: var(--muted); max-width: 640px; margin-bottom: 36px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 24px;
+}
+.demo-card { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.demo-card img, .demo-card video {
+  width: 100%; border-radius: 12px; display: block; background: #000;
+  border: 1px solid var(--border);
+}
+.demo-tag { font-size: 0.78rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
+.demo-note {
+  background: rgba(132,232,152,0.08); border: 1px solid rgba(132,232,152,0.25);
+  color: #cfead4; padding: 12px 16px; border-radius: 12px; font-size: 0.9rem; margin-bottom: 28px;
+}
+.price-card { display: flex; flex-direction: column; justify-content: space-between; padding: 32px; }
+.price-card.featured { border-color: rgba(245,198,122,0.55); background: linear-gradient(180deg, rgba(245,198,122,0.07), var(--surface)); }
+.price-val { font-size: 2.5rem; font-weight: 800; margin: 14px 0 6px; letter-spacing: -0.03em; }
+.price-list { list-style: none; margin: 20px 0 28px; display: grid; gap: 10px; color: #d5dce6; font-size: 0.95rem; }
+.price-list li::before { content: "✓ "; color: var(--accent-2); font-weight: 800; margin-right: 6px; }
+.step-num {
+  width: 34px; height: 34px; border-radius: 10px; background: rgba(245,198,122,0.14);
+  color: var(--accent); font-weight: 800; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 14px;
+}
+.faq { display: grid; gap: 14px; }
+details { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 22px; }
+summary { font-weight: 700; cursor: pointer; list-style: none; }
+details p { margin-top: 10px; color: var(--muted); font-size: 0.95rem; }
+footer { border-top: 1px solid var(--border); padding: 40px 0 56px; color: var(--muted); font-size: 0.9rem; }
+.foot-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; align-items: center; }
+.foot-links { display: flex; gap: 22px; flex-wrap: wrap; }
+.foot-links a:hover { color: var(--text); }
+.legal { max-width: 780px; margin: 64px auto 96px; padding: 0 24px; }
+.legal h1 { text-align: left; font-size: 2.2rem; margin: 0 0 10px; }
+.legal h2 { font-size: 1.25rem; margin: 28px 0 8px; }
+.legal p, .legal li { color: #c7d0dc; margin-bottom: 10px; }
+.legal ul { padding-left: 20px; }
+@media (max-width: 820px) {
+  .grid-3, .grid-2, .metrics { grid-template-columns: 1fr; }
+  .nav-links a.hide-sm { display: none; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="index.html"><span class="brand-dot"></span> HookScale AI</a>
+        <div class="nav-links">
+          <a class="hide-sm" href="#demos">Spec Demos</a>
+          <a class="hide-sm" href="#pricing">Pricing</a>
+          <a class="hide-sm" href="#process">How It Works</a>
+          <a class="hide-sm" href="#faq">FAQ</a>
+          <a class="btn btn-primary" href="#pricing">Start 10-Ad Sprint</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="border-top:none;">
+      <div class="wrap">
+        <span class="eyebrow">For US &amp; UK Shopify DTC Brands</span>
+        <h1>Ship 10 Performance Ad Variations in 48 Hours — Without $250/Video Creator Delays.</h1>
+        <p class="lead">
+          HookScale AI combines direct-response creative strategy with AI-assisted production to deliver scroll-stopping Meta &amp; TikTok static ads and 9:16 Reels engineered to beat creative fatigue.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#pricing">Book the $950 10-Ad Sprint →</a>
+          <a class="btn btn-secondary" href="#demos">View Spec Creative Samples</a>
+        </div>
+        <div class="metrics">
+          <div class="metric"><strong>48 Hours</strong><span>Turnaround for 10 tested ad concepts</span></div>
+          <div class="metric"><strong>100% Owned</strong><span>Full commercial ad rights on every asset</span></div>
+          <div class="metric"><strong>Unlimited Revisions</strong><span>Until every hook &amp; CTA matches your brand</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="demos">
+      <div class="wrap">
+        <h2>Spec / Demo Creative Samples</h2>
+        <p class="sec-sub">Below are original spec performance ad samples produced by our creative pipeline across Skincare, Supplements/Wellness, and Everyday Carry.</p>
+        <div class="demo-note">
+          <strong>Transparency Note:</strong> All five assets below are <strong>Spec / Demo Creative Samples</strong> created in-house to demonstrate our hook architecture, visual polish, and caption pacing — not third-party client endorsements.
+        </div>
+
+        <div class="grid-3" style="margin-bottom:24px;">
+          <div class="card demo-card">
+            <img src="./assets/demo-1-skincare-static.png" alt="Skincare 4:5 Meta Feed Spec Ad Demo" loading="lazy" />
+            <span class="demo-tag">Spec Demo • Skincare 4:5 Static</span>
+            <p style="color:var(--muted);font-size:0.9rem;">Problem-solution hook contrasting 5-step routines against a single hero Vitamin C serum.</p>
+          </div>
+          <div class="card demo-card">
+            <img src="./assets/demo-2-supplements-static.png" alt="Supplements 1:1 Meta/IG Spec Ad Demo" loading="lazy" />
+            <span class="demo-tag">Spec Demo • Wellness 1:1 Static</span>
+            <p style="color:var(--muted);font-size:0.9rem;">Price-anchor comparison angle attacking $79/mo incumbent greens with per-serving math.</p>
+          </div>
+          <div class="card demo-card">
+            <img src="./assets/demo-3-edc-static.png" alt="Everyday Carry 4:5 Meta Feed Spec Ad Demo" loading="lazy" />
+            <span class="demo-tag">Spec Demo • EDC 4:5 Static</span>
+            <p style="color:var(--muted);font-size:0.9rem;">Pattern-interrupt callout targeting bulky leather wallets with 6mm titanium proof points.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card demo-card">
+            <video controls playsinline preload="metadata" poster="./assets/demo-4-skincare-thumb.png" style="max-height:520px;object-fit:contain;">
+              <source src="./assets/demo-4-skincare-reel.mp4" type="video/mp4" />
+            </video>
+            <span class="demo-tag">Spec Demo • Skincare 9:16 Vertical Reel (14s)</span>
+            <p style="color:var(--muted);font-size:0.9rem;">Caption-first vertical Reel with smooth Ken Burns motion and 3-beat hook-proof-CTA pacing (silent/music-ready).</p>
+          </div>
+          <div class="card demo-card">
+            <video controls playsinline preload="metadata" poster="./assets/demo-5-supplements-thumb.png" style="max-height:520px;object-fit:contain;">
+              <source src="./assets/demo-5-supplements-reel.mp4" type="video/mp4" />
+            </video>
+            <span class="demo-tag">Spec Demo • Electrolytes 9:16 Vertical Reel (14s)</span>
+            <p style="color:var(--muted);font-size:0.9rem;">Reframing the 2 PM caffeine crash as dehydration — built for fast Meta Reels &amp; TikTok thumbstop testing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="wrap">
+        <h2>Simple, Transparent Pricing</h2>
+        <p class="sec-sub">Start with a one-time 10-Ad Creative Sprint to prove performance in your ad account before committing to a monthly creative retainer.</p>
+        <div class="grid-2">
+          <div class="card price-card featured">
+            <div>
+              <span class="demo-tag">Best Way to Start • One-Time</span>
+              <h3 style="font-size:1.45rem;margin-top:6px;">10-Ad Creative Sprint</h3>
+              <div class="price-val">$950 <span style="font-size:0.95rem;color:var(--muted);font-weight:500;">one-time</span></div>
+              <p style="color:var(--muted);font-size:0.94rem;">Delivered in 48 hours. Zero long-term commitment.</p>
+              <ul class="price-list">
+                <li>Live Shopify product &amp; competitor hook teardown</li>
+                <li>6 high-converting static ads (4:5 &amp; 1:1 Meta/IG)</li>
+                <li>4 vertical 9:16 short-form video ad variations (Reels/TikTok)</li>
+                <li>3 distinct direct-response hook angles per hero SKU</li>
+                <li>Unlimited revisions until approved + 100% ad-account rights</li>
+              </ul>
+            </div>
+            <!-- Swap href with Paddle Checkout link once merchant verification is approved -->
+            <a class="btn btn-primary" data-paddle-checkout="sprint-950" href="mailto:ahurratimothy@gmail.com?subject=HookScale%20AI%20%E2%80%94%20%24950%2010-Ad%20Creative%20Sprint">Request Sprint Invoice / Start →</a>
+          </div>
+
+          <div class="card price-card">
+            <div>
+              <span class="demo-tag">For Scaling Brands ($30k-$300k/mo Ad Spend)</span>
+              <h3 style="font-size:1.45rem;margin-top:6px;">Growth Creative Retainer</h3>
+              <div class="price-val">$4,500 <span style="font-size:0.95rem;color:var(--muted);font-weight:500;">/ month</span></div>
+              <p style="color:var(--muted);font-size:0.94rem;">Pause or cancel anytime with 7 days notice.</p>
+              <ul class="price-list">
+                <li>30–50 performance ad variations delivered every month</li>
+                <li>Weekly Meta Ad Library competitor hook teardown</li>
+                <li>Winning-hook iteration loop based on thumbstop &amp; CTR data</li>
+                <li>Dedicated async Slack / email creative desk (48h turnaround)</li>
+                <li>Full commercial usage rights across Meta, TikTok &amp; YouTube</li>
+              </ul>
+            </div>
+            <a class="btn btn-secondary" data-paddle-checkout="retainer-4500" href="mailto:ahurratimothy@gmail.com?subject=HookScale%20AI%20%E2%80%94%20%244%2C500%2Fmo%20Growth%20Retainer">Book a 15-Min Creative Fit Call →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="wrap">
+        <h2>How It Works in 3 Steps</h2>
+        <p class="sec-sub">100% async, built for busy DTC founders and growth leads.</p>
+        <div class="grid-3">
+          <div class="card">
+            <div class="step-num">1</div>
+            <h3>Share Your Store &amp; Hero SKU</h3>
+            <p style="color:var(--muted);margin-top:8px;">Send your Shopify URL, brand guidelines, and any existing product photos or winning angles (takes 5 minutes).</p>
+          </div>
+          <div class="card">
+            <div class="step-num">2</div>
+            <h3>48-Hour Creative Sprint</h3>
+            <p style="color:var(--muted);margin-top:8px;">We research category hooks, script direct-response angles, and produce 10 ready-to-launch static &amp; vertical video variations.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">3</div>
+            <h3>Launch, Measure &amp; Iterate</h3>
+            <p style="color:var(--muted);margin-top:8px;">Drop the assets straight into Meta or TikTok Ads Manager. Request revisions anytime, or scale winners on our monthly retainer.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq" style="margin-top:24px;">
+          <details>
+            <summary>How is HookScale AI different from hiring a traditional UGC agency?</summary>
+            <p>Traditional UGC agencies charge $8,000–$25,000/month and take 2–3 weeks per batch waiting on creator shipping and reshoots. We deliver 10 performance-focused variations in 48 hours for $950 so you can test angles 5x faster.</p>
+          </details>
+          <details>
+            <summary>Do we own the finished ad creatives?</summary>
+            <p>Yes. Upon payment, you receive 100% perpetual commercial usage rights to run all delivered static and video creatives across paid social, landing pages, and email.</p>
+          </details>
+          <details>
+            <summary>What if we need edits or aren&apos;t happy with a hook?</summary>
+            <p>Every $950 Sprint includes unlimited reasonable revisions on copy, hooks, pacing, and layout. See our full <a href="refund.html" style="color:var(--accent);text-decoration:underline;">Refund &amp; Revision Policy</a> for details.</p>
+          </details>
+          <details>
+            <summary>How do we get in touch before ordering?</summary>
+            <p>Email <a href="mailto:ahurratimothy@gmail.com" style="color:var(--accent);text-decoration:underline;">ahurratimothy@gmail.com</a> with your Shopify store URL and we will send back 3 custom hook angles for your hero product.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>
+        <strong style="color:var(--text);">HookScale AI</strong> — Operated by Timo Ahurra (Kampala, Uganda)<br />
+        <span>Contact: <a href="mailto:ahurratimothy@gmail.com" style="color:var(--accent);">ahurratimothy@gmail.com</a></span>
+      </div>
+      <div class="foot-links">
+        <a href="terms.html">Terms of Service</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="refund.html">Refund Policy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
